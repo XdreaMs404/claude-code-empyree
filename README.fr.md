@@ -12,6 +12,11 @@ Claude, et une petite planète à anneaux qui tourne pendant que Claude travaill
 conversation est flouté exprès. Dans l'app, la scène bouge : les étoiles scintillent, la planète
 tourne, et tout s'accélère quand Claude travaille.</sub>
 
+![Empyrée autour des messages : une étoile et un filet au-dessus des vôtres, une planète et un rail de lumière le long des réponses de Claude](docs/images/screenshot-messages.jpg)
+
+<sub>Autour de la conversation : une étoile et un filet au-dessus de vos messages, une planète et
+un rail de lumière le long des réponses de Claude. Capture de l'app, texte flouté exprès.</sub>
+
 ## Ce que vous obtenez
 
 - **Cinq ambiances**, chacune une scène SVG animée avec sa propre palette : Genèse, Astre, Ignis,

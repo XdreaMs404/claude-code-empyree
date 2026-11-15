@@ -12,6 +12,11 @@ ringed planet that orbits while Claude works.
 blurred on purpose. In the app the scene moves: stars twinkle, the planet turns, and everything
 quickens while Claude works.</sub>
 
+![Empyrée around the messages: a star and a hairline above yours, a planet and a rail of light along Claude's answers](docs/images/screenshot-messages.jpg)
+
+<sub>Around the conversation: a star and a hairline above your messages, a planet and a rail of
+light along Claude's answers. Screenshot of the app, text blurred on purpose.</sub>
+
 ## What you get
 
 - **Five ambiances**, each a hand-built animated SVG scene with its own colour palette:
