@@ -6,11 +6,11 @@ Claude, et une petite planète à anneaux qui tourne pendant que Claude travaill
 
 [English version](README.md)
 
-![Empyrée, ambiance Astre en or : une main tendue vers une planète à anneaux derrière la conversation](docs/images/preview-astre.jpg)
+![Empyrée dans l'app de bureau Claude, ambiance Astre en or : une main tendue vers une planète à anneaux derrière la conversation](docs/images/screenshot-astre.jpg)
 
-<sub>Aperçu de l'onglet Code, dessiné avec les vrais dessins du thème et ses réglages par défaut.
-Dans l'app, la scène bouge : les étoiles scintillent, la planète tourne, et tout s'accélère quand
-Claude travaille.</sub>
+<sub>Capture d'écran de l'app de bureau Claude avec les réglages par défaut. Le texte de la
+conversation est flouté exprès. Dans l'app, la scène bouge : les étoiles scintillent, la planète
+tourne, et tout s'accélère quand Claude travaille.</sub>
 
 ## Ce que vous obtenez
 

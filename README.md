@@ -6,11 +6,11 @@ ringed planet that orbits while Claude works.
 
 [Version française](README.fr.md)
 
-![Empyrée, Astre ambiance in gold: a hand reaching for a ringed planet behind the conversation](docs/images/preview-astre.jpg)
+![Empyrée in the Claude desktop app, Astre ambiance in gold: a hand reaching for a ringed planet behind the conversation](docs/images/screenshot-astre.jpg)
 
-<sub>Preview render of the Code tab, drawn with the theme's own artwork and default settings. In
-the app the scene moves: stars twinkle, the planet turns, and everything quickens while Claude
-works.</sub>
+<sub>Screenshot of the Claude desktop app with the default settings. The conversation text is
+blurred on purpose. In the app the scene moves: stars twinkle, the planet turns, and everything
+quickens while Claude works.</sub>
 
 ## What you get
 
