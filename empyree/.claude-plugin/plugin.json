@@ -1,0 +1,19 @@
+{
+  "name": "empyree",
+  "version": "0.4.0",
+  "description": "Five animated backdrops for the Claude Code desktop app (Genèse, Astre, Ignis, Nyx, Iris), with tinted glass, a rail of light and small marks around the conversation. /ambiance to tune it.",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "XdreaMs404"
+  },
+  "homepage": "https://github.com/XdreaMs404/claude-code-empyree",
+  "repository": "https://github.com/XdreaMs404/claude-code-empyree",
+  "license": "MIT",
+  "keywords": [
+    "theme",
+    "backdrop",
+    "animated",
+    "desktop",
+    "mod"
+  ]
+}

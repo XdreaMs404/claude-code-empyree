@@ -1,0 +1,16 @@
+{
+  "name": "empyree",
+  "owner": {
+    "name": "XdreaMs404"
+  },
+  "metadata": {
+    "description": "Empyree: animated backdrops and ornaments for the Claude Code desktop app."
+  },
+  "plugins": [
+    {
+      "name": "empyree",
+      "source": "./empyree",
+      "description": "Five animated backdrops for the Claude Code desktop app, with tinted glass and ornaments around the conversation. /ambiance to tune it."
+    }
+  ]
+}
