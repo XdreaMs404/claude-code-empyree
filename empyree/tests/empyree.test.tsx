@@ -1,4 +1,4 @@
-import type { ThemeSetArgs } from 'claude-code'
+import type { RenderSurface, ThemeSetArgs } from 'claude-code'
 import { expect, mock, test } from 'claude-code/testing'
 
 // A slash command as the person types it at the prompt.
@@ -329,4 +329,72 @@ test('English words choose what the French ones do', async ($, on) => {
   expect((await $.command.run(typed('band'))).text).toMatch(/bande oui/)
   expect((await $.command.run(typed('still'))).text).toMatch(/image fixe/)
   expect((await $.command.run(typed('animated'))).text).toMatch(/animée/)
+})
+
+test('the line that says nobody draws the theme goes once an app attaches', async ($, on) => {
+  mock.store(on, { prefs: { ambiance: 'astre' } })
+  on('command.register', () => ({ value: { command: 'ambiance' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('session.attach', (_, e) => ({ clientId: e.clientId }))
+  on('turn.start', (_, e) => ({ turnId: e.turnId }))
+  // What the status line shows, in order: a text, or undefined once it is cleared.
+  const lines: (string | undefined)[] = []
+  on('ui.status', (_, e) => {
+    lines.push(e.text)
+
+    return { value: undefined }
+  })
+  // The engine as it answers: nobody draws the theme until an app has joined the session.
+  let roster: RenderSurface[] = []
+  let asked = 0
+  on('session.surfaces', () => ({ value: roster }))
+  on('theme.set', () => {
+    asked += 1
+
+    return roster.length > 0
+      ? { value: { isDrawn: true, requestId: 'backdrop' } }
+      : { value: { isDrawn: false, requestId: 'backdrop', reason: 'no attached client draws themes' } }
+  })
+
+  // The session starts before its app has joined: the line says why nothing draws.
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  expect(lines.at(-1)).toMatch(/no attached client/)
+
+  // The app joins: the theme is asked again, and the line is cleared.
+  roster = ['desktop']
+  await $.session.attach({ surface: 'desktop', clientId: 'desktop:default' })
+  expect(lines.at(-1)).toBe(undefined)
+
+  // Drawn now, the theme is not sent again when another client joins or a turn starts.
+  const sent = asked
+  await $.session.attach({ surface: 'mobile', clientId: 'mobile:default' })
+  await $.turn.start({ text: 'Bonjour', turnId: 't1' })
+  expect(asked).toBe(sent)
+})
+
+test('a line left by a start with no app goes at the next turn at the latest', async ($, on) => {
+  mock.store(on, { prefs: { ambiance: 'astre' } })
+  on('command.register', () => ({ value: { command: 'ambiance' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('turn.start', (_, e) => ({ turnId: e.turnId }))
+  const lines: (string | undefined)[] = []
+  on('ui.status', (_, e) => {
+    lines.push(e.text)
+
+    return { value: undefined }
+  })
+  let roster: RenderSurface[] = []
+  on('session.surfaces', () => ({ value: roster }))
+  on('theme.set', () =>
+    roster.length > 0
+      ? { value: { isDrawn: true, requestId: 'backdrop' } }
+      : { value: { isDrawn: false, requestId: 'backdrop', reason: 'no attached client draws themes' } },
+  )
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  expect(lines.at(-1)).toMatch(/no attached client/)
+
+  // The app joined without the mod being told: the next message clears the line.
+  roster = ['desktop']
+  await $.turn.start({ text: 'Bonjour', turnId: 't1' })
+  expect(lines.at(-1)).toBe(undefined)
 })

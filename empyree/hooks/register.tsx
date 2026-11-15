@@ -304,11 +304,25 @@ const sceneClass = (now: Prefs, beat: Pulse): string =>
     .filter(word => word !== '')
     .join(' ')
 
+/** Whether the last look sent found no app to draw it: its status line is then still showing. */
+let undrawn = false
+
 /** Sends the whole look and says, in the status line, why nothing draws when nothing does. */
 const paint = async ($: EngineInterface, now: Prefs): Promise<void> => {
   const set = await $.theme.set(lookOf(now))
 
+  undrawn = !set.isDrawn
   $.ui.status(set.isDrawn ? undefined : `Ambiance : ${set.reason}`)
+}
+
+/**
+ * Asks again once an app may have attached. A session starts before its app joins, so the first
+ * look is answered "nobody draws this" and that line would otherwise stay in the status line.
+ */
+const repaint = async ($: EngineInterface): Promise<void> => {
+  if (undrawn) {
+    await paint($, sane(await read($, prefs)))
+  }
 }
 
 /** What of a choice the theme carries: a change to it sends the theme again. */
@@ -500,6 +514,7 @@ export const register: Register = on => {
   on('session.attach', async ($, e, next) => {
     const attached = await next(e)
 
+    await repaint($)
     await watch($)
 
     return attached
@@ -597,6 +612,7 @@ export const register: Register = on => {
   on('turn.start', async ($, e, next) => {
     if (e.agentId === undefined) {
       await sync($)
+      await repaint($)
       await watch($)
       await update($, pulse, () => 'work' as Pulse)
     }
